@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050b18">
+<title>冰蓝螺旋圣诞树</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050b18}
+#tree{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#050b18}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+background:rgba(2,8,20,.32);color:#fff;font:16px system-ui,sans-serif;
+letter-spacing:.08em;border:0;cursor:pointer}
+#start span{padding:13px 22px;border:1px solid rgba(255,255,255,.7);border-radius:30px;
+background:rgba(10,30,60,.48);backdrop-filter:blur(8px)}
+#start.hide{display:none}
+</style>
+</head>
+<body>
+<video id="tree" autoplay muted loop playsinline preload="auto">
+  <source src="./lanse.mp4" type="video/mp4">
+</video>
+<audio id="music" loop preload="auto">
+  <source src="./music.mp3" type="audio/mpeg">
+</audio>
+<div id="greeting">해피eve🤍</div>
+<button id="start" aria-label="开始播放"><span>点击开启圣诞氛围 ✨</span></button>
+<script>
+const video=document.getElementById('tree');
+const music=document.getElementById('music');
+const start=document.getElementById('start');
+video.playbackRate=0.8;
+video.play().catch(()=>{});
+async function begin(){
+  try{await music.play(); start.classList.add('hide');}
+  catch(e){start.querySelector('span').textContent='再点一下开始播放音乐';}
+}
+start.addEventListener('click',begin);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) video.play().catch(()=>{});});
+</script>
+</body>
+</html>
